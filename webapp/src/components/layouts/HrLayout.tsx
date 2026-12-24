@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-import { ArrowDown, Briefcase, Cpu, GraduationCap, MapPin, Code, Wrench, Globe, TerminalSquare, Database, Sparkles, Brain, Server } from "lucide-react";
+import { ArrowDown, Briefcase, Cpu, GraduationCap, MapPin, Code, Wrench, Globe, TerminalSquare, Database, Sparkles, Brain, Server, Trophy, Calendar, ExternalLink } from "lucide-react";
 
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 15 },
@@ -327,6 +327,73 @@ function ProjectDedicate({ className }: { className?: string }) {
   )
 }
 
+type Hackathon = {
+  event: string;
+  project: string;
+  date: string;
+  place: string;
+  description: string;
+  stack: string[];
+  links: { label: string; href: string }[];
+};
+
+// Add a hackathon here: one object per event, most recent first.
+const HACKATHONS: Hackathon[] = [
+  {
+    event: "Kaoly Hackathon",
+    project: "Brévane 2.0",
+    date: "December 19, 2026",
+    place: "Paris",
+    description:
+      "Built in one day, in a team of two, for a field-maintenance company that loses revenue between the technician's visit and the invoice. The technician dictates a report on a phone; an AI agent updates the back office: schedule, return visit when a part is missing, stock, and a ready-to-send invoice.",
+    stack: ["Next.js", "TypeScript", "AI Agent", "Knowledge Graph", "Redis", "Vercel"],
+    links: [
+      { label: "Demo video", href: "https://brevane-v2-demo-video.vercel.app" },
+      { label: "Source code", href: "https://github.com/ArthSogh/kaoly-hackathon" },
+    ],
+  },
+];
+
+function HackathonCard({ hackathon, className }: { hackathon: Hackathon; className?: string }) {
+  return (
+    <BentoBox className={className}>
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <Trophy className="text-amber-500" size={24} /> {hackathon.project}
+        </h3>
+        <span className="px-2.5 py-1 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50 text-xs font-bold rounded uppercase tracking-wider">{hackathon.event}</span>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">
+        <span className="flex items-center gap-1.5"><Calendar size={12} /> {hackathon.date}</span>
+        <span className="flex items-center gap-1.5"><MapPin size={12} /> {hackathon.place}</span>
+      </div>
+      <p className="text-slate-500 dark:text-slate-400 font-medium text-sm mb-6 pb-6 border-b border-slate-100 dark:border-slate-800 leading-relaxed flex-1">
+        {hackathon.description}
+      </p>
+      <div className="flex flex-wrap gap-2 mb-6">
+        {hackathon.stack.map((tch) => (
+          <span key={tch} className="px-3 py-1 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors">
+            {tch}
+          </span>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-3 mt-auto">
+        {hackathon.links.map((link, i) => (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-sm shadow-sm transition ${i === 0 ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90" : "bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"}`}
+          >
+            {link.label} <ExternalLink size={14} />
+          </a>
+        ))}
+      </div>
+    </BentoBox>
+  );
+}
+
 export default function HrLayout() {
   return (
     <div className="pt-24 pb-24 px-4 sm:px-6 w-full max-w-7xl mx-auto min-h-screen font-sans bg-[#f8fafc] dark:bg-[#020617] transition-colors duration-500">
@@ -359,6 +426,12 @@ export default function HrLayout() {
         
         <ProjectVolingi className="lg:col-span-12 xl:col-span-6" />
         <ProjectDedicate className="lg:col-span-12 xl:col-span-6" />
+
+        <SectionTitle id="hackathons" title="Hackathons" icon={<Trophy className="text-amber-500" size={28} />} />
+
+        {HACKATHONS.map((hackathon) => (
+          <HackathonCard key={hackathon.event} hackathon={hackathon} className={HACKATHONS.length === 1 ? "lg:col-span-12" : "lg:col-span-12 xl:col-span-6"} />
+        ))}
 
         <SectionTitle id="skills" title="Technical Skills" icon={<Database className="text-emerald-500" size={28} />} />
 
